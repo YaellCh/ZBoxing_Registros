@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrador — Registro de boxeo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🥊 Modo administrador</h1>
+    <p>Registros de la función de boxeo</p>
+  </header>
+
+  <main>
+    <!-- Acceso con contraseña -->
+    <section class="tarjeta" id="seccion-acceso">
+      <form id="form-acceso">
+        <label for="password">Contraseña de administrador</label>
+        <input id="password" type="password" autocomplete="current-password"
+               placeholder="Escribe la contraseña">
+        <button type="submit">Entrar</button>
+        <div id="mensaje-acceso" class="mensaje" role="status"></div>
+        <p class="pequeno">
+        </p>
+      </form>
+    </section>
+
+    <!-- Panel -->
+    <section id="panel" class="oculto">
+      <div class="tarjeta">
+        <div class="barra-herramientas">
+          <div>
+            <label for="buscar">Buscar</label>
+            <input id="buscar" type="search" placeholder="Nombre, escuela, entrenador…">
+          </div>
+          <div>
+            <label for="filtro-escuela">Escuela</label>
+            <select id="filtro-escuela"><option value="">Todas</option></select>
+          </div>
+          <div>
+            <label for="filtro-nivel">Nivel</label>
+            <select id="filtro-nivel">
+              <option value="">Todos</option>
+              <option value="Novato">Novato</option>
+              <option value="Novato con experiencia">Novato con experiencia</option>
+              <option value="Clasificado">Clasificado</option>
+              <option value="__sin_nivel__">Sin nivel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="barra-herramientas">
+          <button type="button" id="btn-agregar">➕ Agregar manualmente</button>
+          <button type="button" id="btn-importar" class="secundario">
+            📥 Importar datos iniciales
+          </button>
+          <button type="button" id="btn-exportar" class="secundario">
+            📤 Exportar a CSV
+          </button>
+          <button type="button" id="btn-salir" class="secundario">Salir</button>
+        </div>
+
+        <p class="pequeno" id="resumen"></p>
+        <div id="mensaje-panel" class="mensaje" role="status"></div>
+
+        <div class="tabla-envoltura">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Escuela</th>
+                <th>Entrenador</th>
+                <th>Peso</th>
+                <th>Edad</th>
+                <th>Nivel</th>
+                <th>Peleas</th>
+                <th>Notas</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-registros"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Formulario agregar / editar -->
+      <div class="tarjeta oculto" id="seccion-formulario">
+        <h2 id="titulo-formulario">Agregar participante</h2>
+        <form id="form-admin" novalidate>
+          <input type="hidden" id="f-id">
+          <label for="f-escuela">Escuela de procedencia *</label>
+          <input id="f-escuela" type="text" required>
+          <label for="f-entrenador">Entrenador / profesor</label>
+          <input id="f-entrenador" type="text">
+          <label for="f-nombre">Nombre *</label>
+          <input id="f-nombre" type="text" required>
+          <div class="fila">
+            <div>
+              <label for="f-peso">Peso (kg)</label>
+              <input id="f-peso" type="number" min="10" max="250" step="0.1">
+            </div>
+            <div>
+              <label for="f-edad">Edad</label>
+              <input id="f-edad" type="number" min="3" max="90" step="1">
+            </div>
+            <div>
+              <label for="f-peleas">Peleas</label>
+              <input id="f-peleas" type="number" min="0" max="500" step="1">
+            </div>
+          </div>
+          <label for="f-nivel">Nivel</label>
+          <select id="f-nivel">
+            <option value="">Sin nivel</option>
+            <option value="Novato">Novato</option>
+            <option value="Novato con experiencia">Novato con experiencia</option>
+            <option value="Clasificado">Clasificado</option>
+          </select>
+          <label for="f-notas">Notas</label>
+          <textarea id="f-notas" rows="2"></textarea>
+          <button type="submit">Guardar</button>
+          <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
+          <div id="mensaje-formulario" class="mensaje" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <p class="pequeno"><a href="index.html">← Volver al registro público</a></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="datos-iniciales.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

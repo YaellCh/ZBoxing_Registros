@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de participantes — Función de boxeo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🥊 Registro de participantes</h1>
+    <p>Función de boxeo — llena tus datos para registrarte</p>
+  </header>
+
+  <main>
+    <section class="tarjeta">
+      <form id="form-registro" novalidate>
+        <label for="escuela">Escuela de procedencia *</label>
+        <input id="escuela" name="escuela" type="text" required
+               placeholder="Ej. Club Miranda" autocomplete="organization">
+
+        <label for="entrenador">Entrenador / profesor *</label>
+        <input id="entrenador" name="entrenador" type="text" required
+               placeholder="Nombre del entrenador">
+
+        <label for="nombre">Nombre del participante *</label>
+        <input id="nombre" name="nombre" type="text" required
+               placeholder="Nombre y apellido" autocomplete="name">
+
+        <div class="fila">
+          <div>
+            <label for="peso">Peso (kg) *</label>
+            <input id="peso" name="peso" type="number" required
+                   min="10" max="250" step="0.1" inputmode="decimal"
+                   placeholder="Ej. 57">
+          </div>
+          <div>
+            <label for="edad">Edad *</label>
+            <input id="edad" name="edad" type="number" required
+                   min="3" max="90" step="1" inputmode="numeric"
+                   placeholder="Ej. 15">
+          </div>
+        </div>
+
+        <div class="fila">
+          <div>
+            <label for="nivel">Nivel *</label>
+            <select id="nivel" name="nivel" required>
+              <option value="">Selecciona…</option>
+              <option value="Novato">Novato</option>
+              <option value="Novato con experiencia">Novato con experiencia</option>
+              <option value="Clasificado">Clasificado</option>
+            </select>
+          </div>
+          <div>
+            <label for="peleas">Número de peleas (opcional)</label>
+            <input id="peleas" name="peleas" type="number"
+                   min="0" max="500" step="1" inputmode="numeric"
+                   placeholder="Ej. 4">
+          </div>
+        </div>
+
+        <button type="submit" id="btn-enviar">Registrarme</button>
+        <div id="mensaje" class="mensaje" role="status"></div>
+      </form>
+    </section>
+
+    <p class="pequeno">
+      ¿Eres organizador? Entra al <a href="admin.html">modo administrador</a>.
+    </p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* Estilos sencillos y limpios. Después se pulen. */
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: #f4f4f6;
+  color: #1c1c22;
+}
+
+header {
+  background: #7a1020;
+  color: #fff;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+header h1 { margin: 0; font-size: 1.5rem; }
+header p { margin: 6px 0 0; opacity: 0.9; }
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c9c9d1;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.fila { display: flex; gap: 12px; flex-wrap: wrap; }
+.fila > div { flex: 1 1 160px; }
+
+button {
+  background: #7a1020;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+button:hover { background: #5f0c19; }
+button.secundario { background: #e8e8ee; color: #1c1c22; }
+button.secundario:hover { background: #d8d8e2; }
+button.peligro { background: #b3261e; }
+button.chico { padding: 6px 10px; font-size: 0.85rem; margin: 2px; }
+
+.mensaje { padding: 12px; border-radius: 8px; margin-top: 16px; display: none; }
+.mensaje.ok { background: #e2f3e5; color: #14551f; display: block; }
+.mensaje.error { background: #fbe4e2; color: #7a1710; display: block; }
+.mensaje.info { background: #e6edfb; color: #173a7a; display: block; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th, td {
+  border-bottom: 1px solid #e3e3ea;
+  padding: 8px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { background: #f0f0f4; }
+
+.tabla-envoltura { overflow-x: auto; }
+
+.barra-herramientas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.barra-herramientas > div { flex: 1 1 160px; }
+.barra-herramientas button { margin-top: 0; }
+
+.oculto { display: none !important; }
+.pequeno { font-size: 0.85rem; color: #55555f; }
