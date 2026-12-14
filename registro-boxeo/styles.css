@@ -1,105 +1,89 @@
-/* Estilos sencillos y limpios. Después se pulen. */
-* { box-sizing: border-box; }
-
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  margin: 0;
-  background: #f4f4f6;
-  color: #1c1c22;
+/* Zaragoza Boxing — negro, rojo y amarillo del logo, con cuerdas de ring */
+:root{
+  --oxblood:#000; --oxblood-2:#d51c25; --red:#d51c25; --ink:#1c1214; --canvas:#f6f3ee;
+  --tape:#f0d012; --rope:#efe9df; --line:#d8d0c3; --muted:#6b625a;
+  --danger:#b3201f; --ok:#1f7a3d; --ancho:680px;
+  --display:"Anton","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
+body.admin{--ancho:1120px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--body);font-size:1rem;line-height:1.5;color:var(--ink);
+  background:radial-gradient(ellipse at 85% -10%,rgba(213,28,37,.38) 0,transparent 55%),#000}
 
-header {
-  background: #7a1020;
-  color: #fff;
-  padding: 20px 16px;
-  text-align: center;
+header,main{max-width:var(--ancho);margin:0 auto;padding-left:20px;padding-right:20px}
+header{padding-top:clamp(32px,7vw,68px)}
+h1{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;
+  font-size:clamp(2.6rem,9vw,4.75rem);line-height:.95;color:var(--canvas)}
+header p{margin:.7rem 0 0;color:var(--tape);font-weight:600;font-size:1.1rem}
+h2{margin:0 0 1rem;font-family:var(--display);font-weight:400;font-size:1.9rem;letter-spacing:.01em}
+
+/* Cuerdas del ring: único momento animado */
+.cuerdas{margin:30px 0 36px}
+.cuerdas span{display:block;height:6px;margin-bottom:7px;background:var(--red);border-radius:0 3px 3px 0;
+  transform-origin:left;animation:tensar .7s cubic-bezier(.2,.8,.2,1) both}
+.cuerdas span:nth-child(2){background:var(--tape);animation-delay:.12s}
+.cuerdas span:nth-child(3){animation-delay:.24s}
+.marca{display:flex;align-items:center;gap:clamp(16px,4vw,34px)}
+.marca img{flex:none;width:clamp(96px,22vw,170px);height:auto}
+@keyframes tensar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+main{padding-bottom:56px}
+.tarjeta{background:var(--canvas);border:3px solid var(--ink);border-radius:10px;
+  padding:clamp(20px,4vw,36px);margin-bottom:40px;box-shadow:8px 8px 0 var(--tape)}
+.oculto{display:none!important}
+
+label{display:block;margin:1.1rem 0 .35rem;font-weight:600}
+form>label:first-child,.barra-herramientas label{margin-top:0}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;padding:.7rem .85rem;
+  border:2px solid var(--ink);border-radius:6px}
+input::placeholder,textarea::placeholder{color:#938a80}
+select{appearance:none;-webkit-appearance:none;padding-right:2.4rem;cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231c1214' stroke-width='2.5'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .9rem center}
+input[aria-invalid="true"],input.invalido,input.error,select.invalido,select.error{border-color:var(--danger);background-color:#fff5f4}
+:focus-visible{outline:3px solid var(--oxblood-2);outline-offset:2px}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 16px}
+
+button{font-family:var(--display);font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;
+  padding:.75rem 1.5rem;color:var(--ink);background:var(--tape);border:2px solid var(--ink);border-radius:6px;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
+button.secundario{background:#fff;font-family:var(--body);font-weight:700;font-size:1rem;letter-spacing:0;text-transform:none}
+form button{margin-top:1.5rem;margin-right:10px}
+
+.mensaje{margin-top:1rem;padding:.75rem 1rem;background:#fff;border:2px solid var(--ink);border-left-width:8px;
+  border-radius:6px;font-weight:600}
+.mensaje:empty{display:none}
+.mensaje.ok,.mensaje.exito,.mensaje.correcto,.mensaje.success{border-color:var(--ok);background:#e9f6ed}
+.mensaje.error,.mensaje.err,.mensaje.danger{border-color:var(--danger);background:#fcebea}
+
+.pequeno{font-size:.92rem;color:var(--muted)}
+main>.pequeno{color:var(--rope)}
+main>.pequeno a{color:var(--tape);font-weight:600}
+.tarjeta .pequeno{margin:0 0 1.2rem}
+
+/* Admin */
+.barra-herramientas{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:18px}
+.barra-herramientas>div{flex:1 1 200px;min-width:0}
+.barra-herramientas button{margin:0}
+#form-acceso{max-width:440px}
+.tabla-envoltura{overflow-x:auto;background:#fff;border:2px solid var(--ink);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{padding:.7rem .75rem;text-align:left;white-space:nowrap;font-family:var(--display);font-weight:400;
+  font-size:1rem;letter-spacing:.05em;color:var(--tape);background:var(--ink)}
+td{padding:.65rem .75rem;vertical-align:top;border-top:1px solid var(--line)}
+tbody tr:nth-child(even){background:#f8f5f0}
+tbody tr:hover{background:#fff6d1}
+td:first-child{color:var(--muted);font-variant-numeric:tabular-nums}
+td button{padding:.35rem .75rem;margin:0 .35rem .35rem 0;font-family:var(--body);font-weight:700;font-size:.85rem;
+  letter-spacing:0;text-transform:none;background:#ece6dc;box-shadow:2px 2px 0 var(--ink)}
+td .peligro,td .danger,td .eliminar,td .borrar,td .btn-eliminar,td [data-accion="eliminar"]{background:var(--danger);color:#fff}
+
+@media(max-width:560px){
+  .tarjeta{box-shadow:5px 5px 0 var(--tape)}
+  #btn-enviar,#form-acceso button{width:100%;margin-right:0}
 }
-
-header h1 { margin: 0; font-size: 1.5rem; }
-header p { margin: 6px 0 0; opacity: 0.9; }
-
-main {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
-.tarjeta {
-  background: #fff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-  margin-bottom: 16px;
-}
-
-label {
-  display: block;
-  font-weight: 600;
-  margin: 14px 0 6px;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #c9c9d1;
-  border-radius: 8px;
-  font-size: 1rem;
-  background: #fff;
-}
-
-.fila { display: flex; gap: 12px; flex-wrap: wrap; }
-.fila > div { flex: 1 1 160px; }
-
-button {
-  background: #7a1020;
-  color: #fff;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 18px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 18px;
-}
-
-button:hover { background: #5f0c19; }
-button.secundario { background: #e8e8ee; color: #1c1c22; }
-button.secundario:hover { background: #d8d8e2; }
-button.peligro { background: #b3261e; }
-button.chico { padding: 6px 10px; font-size: 0.85rem; margin: 2px; }
-
-.mensaje { padding: 12px; border-radius: 8px; margin-top: 16px; display: none; }
-.mensaje.ok { background: #e2f3e5; color: #14551f; display: block; }
-.mensaje.error { background: #fbe4e2; color: #7a1710; display: block; }
-.mensaje.info { background: #e6edfb; color: #173a7a; display: block; }
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
-}
-
-th, td {
-  border-bottom: 1px solid #e3e3ea;
-  padding: 8px 6px;
-  text-align: left;
-  vertical-align: top;
-}
-
-th { background: #f0f0f4; }
-
-.tabla-envoltura { overflow-x: auto; }
-
-.barra-herramientas {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: end;
-  margin-bottom: 12px;
-}
-
-.barra-herramientas > div { flex: 1 1 160px; }
-.barra-herramientas button { margin-top: 0; }
-
-.oculto { display: none !important; }
-.pequeno { font-size: 0.85rem; color: #55555f; }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

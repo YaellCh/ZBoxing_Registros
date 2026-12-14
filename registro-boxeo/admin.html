@@ -4,13 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administrador — Registro de boxeo</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="admin">
   <header>
-    <h1>🥊 Modo administrador</h1>
-    <p>Registros de la función de boxeo</p>
+    <div class="marca">
+      <img src="logo.png" alt="Zaragoza Boxing" width="170" height="146">
+      <div>
+        <h1>Modo administrador</h1>
+        <p>Registros de la función de boxeo</p>
+      </div>
+    </div>
   </header>
+  <div class="cuerdas" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <main>
     <!-- Acceso con contraseña -->
@@ -51,12 +62,12 @@
         </div>
 
         <div class="barra-herramientas">
-          <button type="button" id="btn-agregar">➕ Agregar manualmente</button>
+          <button type="button" id="btn-agregar">Agregar manualmente</button>
           <button type="button" id="btn-importar" class="secundario">
-            📥 Importar datos iniciales
+            Importar datos iniciales
           </button>
           <button type="button" id="btn-exportar" class="secundario">
-            📤 Exportar a CSV
+            Exportar a CSV
           </button>
           <button type="button" id="btn-salir" class="secundario">Salir</button>
         </div>
